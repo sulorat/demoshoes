@@ -1,0 +1,59 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        x:CompileBindings="False"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="demoShoes.ShopWindow"
+        Title="ShopWindow">
+        <DockPanel>
+                <Border DockPanel.Dock="Top">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <TextBlock Text="Окно магазина" VerticalAlignment="Center"/>
+                                <TextBox TextChanged="SearchingTextBox_OnTextChanged" IsVisible="False" Name="SearchingTextBox" Width="150" Margin="10" />
+                                <ComboBox SelectionChanged="FilterComboBox_OnSelectionChanged" IsVisible="False" Name="FilterComboBox" Margin="10"/>
+                                <ComboBox Name="SortComboBox" Margin="10" IsVisible="False"/>
+                                <TextBlock Name="UserNameTextBlock" Margin="30,0 0 ,0" VerticalAlignment="Center"/>
+                                
+                        </StackPanel>
+                </Border>
+                <Border DockPanel.Dock="Bottom" HorizontalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                                <Button  Name="DeleteButton" Click="DeleteButtonClick" Width="100" HorizontalContentAlignment="Center" Content="Удалить" Margin="10"/>
+                                <Button  Name="CreateButton" Click="AddButtonClick" Width="100" HorizontalContentAlignment="Center" Content="Добавить" Margin="10"/>
+                                <Button  Name="EditButton" Width="100" HorizontalContentAlignment="Center" Content="Изменить" Margin="10"/>
+                                <Button  Name="BackButton" Width="100" HorizontalContentAlignment="Center" Content="Назад" Margin="10" Click="BackButton_OnClick"/>
+                        </StackPanel>
+                </Border>
+                <Border DockPanel.Dock="Left">
+                        <ListBox Name="ProductListBox" SelectionChanged="ProductListBox_OnSelectionChanged">
+                                <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                                <Border BorderThickness="2" BorderBrush="Black">
+                                                        <StackPanel Orientation="Horizontal">
+                                                                <Border>
+                                                                        <Image Width="150" Height="100" Source="{Binding ProductPhoto}"/>
+                                                                </Border>
+                                                                <Border>
+                                                                        <StackPanel>
+                                                                                <StackPanel Orientation="Horizontal">
+                                                                                        <TextBlock Text="{Binding ProductCategory}" Margin="5" Name="CategoryTextBlock"/>
+                                                                                        <TextBlock Text="{Binding ProductName}" Margin="5" Name="NameTextBlock"/>
+                                                                                </StackPanel>
+                                                                                <TextBlock Text="{Binding ProductDescription}" Name="DescriptionTextBlock" Margin="5"/>
+                                                                                <TextBlock Margin="5" Text="{Binding ProductManufacturer}" Name="ManufacturerTextBlock"/>
+                                                                                <TextBlock Margin="5" Text="{Binding ProductProvider}" Name="ProviderTextBlock"/>
+                                                                                <TextBlock Margin="5" Text="{Binding ProductPrice}" Name="PriceTextBlock"/>
+                                                                                <TextBlock Margin="5" Text="{Binding ProductUnit}" Name="UnitTextBlock"/>
+                                                                                <TextBlock Margin="5" Text="{Binding ProductCount}" Name="CountTextBlock"/>
+                                                                        </StackPanel>
+                                                                </Border>
+                                                                <TextBlock Text="{Binding ProductDiscount}" VerticalAlignment="Center" HorizontalAlignment="Right" />
+                                                        </StackPanel>
+                                                </Border>
+                                        </DataTemplate>
+                                </ListBox.ItemTemplate>
+                        </ListBox>
+                </Border>
+        </DockPanel>
+</Window>
