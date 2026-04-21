@@ -1,0 +1,41 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:CompileBindings="False"
+        x:Class="demoShoes.AddOrEditWindow"
+        Title="AddOrEditWindow">
+                <StackPanel HorizontalAlignment="Center">
+                        <TextBlock Name="TitleOfWindow" Margin="10" HorizontalAlignment="Center" Text=""/>
+                        <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Название" Margin="10"/>
+                                <TextBox Name="TitleTextBox" Margin="10" Width="150" HorizontalAlignment="Left" />
+                                <TextBlock Text="Производитель" Margin="10"/>
+                                <TextBox Name="ManufacturerTextBox" Margin="10" Width="150" HorizontalAlignment="Left" />
+                        </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="Поставщик" Margin="10"/>
+                                        <TextBox Name="ProviderTextBox" Margin="10" Width="150" HorizontalAlignment="Left" />
+                                        <TextBlock Text="Цена" Margin="10"/> 
+                                        <TextBox Name="CostTextBox" Margin="10" Width="150" HorizontalAlignment="Left" />
+                                </StackPanel>
+                       
+                        <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Описание" Margin="10"/>
+                                <TextBox Name="DescriptionTextBox" Margin="10" Width="150" HorizontalAlignment="Left" />
+                                <TextBlock Text="Количество" Margin="10"/>
+                                <TextBox Name="CountTextBox" Margin="10" Width="150" HorizontalAlignment="Left" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Артикул" Margin="10"/>
+                                <TextBox Name="ArticulTextBox" Margin="10" Width="150" HorizontalAlignment="Left" />
+                                <TextBlock Text="Скидка" Margin="10"/>
+                                <TextBox Name="DiscountTextBox" Margin="10" Width="150" HorizontalAlignment="Left" />
+                        </StackPanel >
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <Button Name="SaveButton" HorizontalAlignment="Center"  Content="Сохранить" Click="SaveButton_Click" Width="100"/>
+                                <Button Name="BackButton" HorizontalAlignment="Center" Content="Назад" Width="100" Click="BackButton_OnClick"/>
+                        </StackPanel>
+                </StackPanel>
+</Window>
